@@ -4,3 +4,4 @@ pandas>=2.0
 scikit-fuzzy>=0.5
 jupyter
 pytest>=7.0
+opfunu>=1.0
