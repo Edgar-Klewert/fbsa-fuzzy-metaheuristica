@@ -2,6 +2,7 @@ numpy>=1.24
 matplotlib>=3.7
 pandas>=2.0
 scikit-fuzzy>=0.5
+pillow>=10.0
 jupyter
 pytest>=7.0
 cec2017 @ git+https://github.com/tilleyd/cec2017-py
