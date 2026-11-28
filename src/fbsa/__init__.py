@@ -4,3 +4,4 @@ Projeto integrado de Lógica Fuzzy e Metaheurísticas.
 Autores: Edgar Klewert da Costa Araújo e Adler Augustus de Castro Mota.
 Artigo de referência: Melin et al., Soft Computing 26, 9497–9514 (2022).
 """
+from .fuzzy import MamdaniFIS, Variavel, trimf
