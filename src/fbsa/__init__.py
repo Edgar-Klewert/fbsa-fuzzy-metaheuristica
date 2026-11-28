@@ -8,3 +8,5 @@ from .fuzzy import MamdaniFIS, Variavel, trimf
 from .sistemas import (C1, C2, DIV, EST, ITER, TERMOS, consequentes_estendido,
                        fis_estendido, fis_original)
 from .benchmarks import funcao_cec2017
+from .bsa import bsa, diversidade
+from .controladores import ControladorFixo, ControladorFuzzy
