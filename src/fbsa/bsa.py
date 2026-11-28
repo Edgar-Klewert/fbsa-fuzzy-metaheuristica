@@ -11,12 +11,13 @@ def diversidade(X):
 
 
 def bsa(funcao, dim, lb, ub, controlador, M=1500, pop=30, FQ=3, a1=1.0, a2=1.0,
-        janela_estagnacao=50, seed=None, X0=None, perturbacao=None, callback=None):
+        janela_estagnacao=50, janela_div=None, seed=None, X0=None, perturbacao=None, callback=None):
     """Executa o BSA. A cada iteração o controlador recebe o estado
     {Iteracao, Diversidade, Estagnacao} e devolve (c1, c2) — malha fechada.
 
     funcao      : avalia um LOTE de soluções, array (n, dim) → array (n,).
     janela_estagnacao : W, iterações sem melhora que correspondem a Estagnação = 1.
+    janela_div  : tamanho da média móvel do sensor de diversidade (padrão FQ).
     perturbacao : (iteracao, fração) → reinicia aleatoriamente essa fração das aves.
     callback    : função(t, X, P, hist) chamada a cada iteração (visualização).
     """
@@ -35,9 +36,15 @@ def bsa(funcao, dim, lb, ub, controlador, M=1500, pop=30, FQ=3, a1=1.0, a2=1.0,
     idx = np.arange(pop)
     hist = {k: [] for k in ("best", "c1", "c2", "div", "est", "iter")}
 
+    # filtro do sensor de diversidade: média móvel de FQ medições, que remove
+    # a oscilação periódica causada pelo comportamento de voo (a cada FQ iterações)
+    janela_div = FQ if janela_div is None else janela_div
+    leituras = []
+
     for t in range(M):
+        leituras = (leituras + [diversidade(X) / D0])[-janela_div:]
         estado = {"Iteracao": t / max(M - 1, 1),
-                  "Diversidade": min(diversidade(X) / D0, 1.0),
+                  "Diversidade": min(float(np.mean(leituras)), 1.0),
                   "Estagnacao": min(sem_melhora / janela_estagnacao, 1.0)}
         c1, c2 = controlador(estado)
         for k, v in (("c1", c1), ("c2", c2), ("div", estado["Diversidade"]),
