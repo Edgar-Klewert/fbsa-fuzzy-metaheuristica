@@ -14,7 +14,7 @@
 | Estrutura: introdução, variáveis, regras, testes, superfícies, conclusões | Notebook §1–§11 |
 | ≥ 4 testes (típico, extremos, transição) *(item da malha aberta, incluído)* | Notebook §6 (7 testes) |
 | Superfícies duas a duas *(item da malha aberta, incluído)* | Notebook §7 · `outputs/figuras/` |
-| Declaração de IA | Notebook (início) · `AI_USAGE_LOG.md` |
+| Declaração de IA | **A preencher pela equipe** (início do notebook) |
 | Bônus: tempo real | `scripts/simulacao_tempo_real.py` |
 | Bônus: funcionamento interno (pertinências, regras, agregação, defuzzificação) | Notebook §6.1 · painéis 5–8 da simulação |
 
@@ -22,8 +22,10 @@
 | Requisito | Onde / status |
 |---|---|
 | Artigo revisado por pares, ≤ 5 anos, metaheurística central | Soft Computing (2022) · `docs/artigo_referencia.md` |
-| Fuzzy integrado à metaheurística | FBSA (artigo) + FIS-3 (extensão, **precisa de aprovação na validação**) |
-| Material comparando artigo × replicação | `docs/decisoes_e_adaptacoes.md` |
+| Fuzzy integrado à metaheurística | FBSA (artigo) + FIS-3 (extensão, extensão exploratória; confirmar com a professora) |
+| Material comparando artigo × replicação | `docs/decisoes_e_adaptacoes.md` · `docs/replicacao_e_divergencias.md` |
 | Teste piloto | `scripts/rodar_piloto.py` · Notebook §9.4 |
-| Replicação completa, lado a lado, com análise | Próxima etapa |
+| Replicação completa (10 funções, 30 execuções, teste Z) | `scripts/replicacao_completa.py` · Notebook §9.5 |
+| Resultados lado a lado com o artigo + proximidade e divergência | `outputs/comparacao_artigo.md` · `docs/replicacao_e_divergencias.md` · Notebook §9.5 |
+| Declaração de IA no notebook | **A preencher pela equipe** |
 | Bônus do veículo (Scopus ≥ P50) | Tirar o print da página do Scopus da *Soft Computing* |
