@@ -8,7 +8,7 @@
 | 4 | Atualização da memória | Não detalhada | Síncrona: todas as aves se movem e depois a memória é atualizada (código vetorizado) | Pequeno |
 | 5 | Funções CEC2017 | Código oficial | Pacote `cec2017-py` (porte fiel) | Ver item 6 |
 | 6 | Biblioteca descartada | — | O `opfunu` 1.0.1 **renumera** as funções (omite a F2, então a sua "F5" é a Schaffer F7) e **não aplica** o fator 5,12/100 do Rastrigin | Sem a troca, os resultados não seriam comparáveis |
-| 7 | Número de execuções | Ambíguo (50 × 10) | 50 execuções independentes por função na replicação | Desvios maiores que os publicados |
+| 7 | Número de execuções | Ambíguo (50 × 10) | 30 execuções independentes por função (com n = 30 a fórmula do Z reproduz a Tabela 13) | Desvios maiores que os publicados |
 
 ## Extensão proposta (FIS-3)
 | Decisão | Justificativa |
